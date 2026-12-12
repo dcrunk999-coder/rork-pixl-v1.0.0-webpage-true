@@ -46,7 +46,8 @@ const topics: { id: string; icon: typeof UserRound; title: ReactNode; body: Reac
     icon: Camera,
     title: (
       <>
-        <span className="font-brand text-[1.15em]">PIXL</span> Pro Earnings
+        <PixlWordmark variant="gold" className="inline-block h-[0.8em] w-auto align-[-0.03em]" />{" "}
+        Pro Earnings
       </>
     ),
     body: (
@@ -170,15 +171,6 @@ function ShutterLens() {
         <path d={OPENING_PATH} fill="url(#lens-glass)" />
       </g>
 
-      {/* Glass reflection (still, so the light stays put while the iris turns) */}
-      <path
-        d="M138 150 A80 80 0 0 1 222 112"
-        fill="none"
-        stroke="#E0FBFC"
-        strokeOpacity="0.35"
-        strokeWidth="5"
-        strokeLinecap="round"
-      />
     </svg>
   );
 }
@@ -257,11 +249,11 @@ function SupportPage() {
 
         {/* Message form */}
         <section className="mx-auto max-w-2xl px-6 pb-24">
-          <div className="rounded-3xl bg-[#E0FBFC] p-6 text-[#152238] ring-2 ring-[#D4A958] shadow-[0_24px_70px_-20px_rgba(212,169,88,0.35)] sm:p-8">
-            <h2 className="font-display text-3xl font-semibold tracking-tight text-[#152238]">
+          <div className="rounded-3xl border border-[#D4A958]/40 bg-[#1C2C47] p-6 shadow-[0_24px_70px_-20px_rgba(212,169,88,0.3)] sm:p-8">
+            <h2 className="font-display text-3xl font-semibold tracking-tight text-[#E0FBFC]">
               Send Us A Message
             </h2>
-            <p className="mt-2 text-[#3B5070]">
+            <p className="mt-2 text-[#9FB3C8]">
               Write here and it lands directly in the PIXL support inbox.
             </p>
             <div className="mt-6">

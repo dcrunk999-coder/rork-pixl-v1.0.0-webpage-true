@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 const fieldClass =
-  "w-full rounded-xl border border-[#152238]/15 bg-white px-4 py-3 text-[#152238] placeholder:text-[#152238]/40 outline-none transition focus:border-[#D4A958] focus:ring-2 focus:ring-[#D4A958]/30";
+  "w-full rounded-xl border border-[#E0FBFC] bg-[#E0FBFC] px-4 py-3 text-[#152238] placeholder:text-[#152238]/50 outline-none transition focus:border-[#D4A958] focus:ring-2 focus:ring-[#D4A958]/30";
 
 export function SupportForm() {
   const [name, setName] = useState("");
@@ -36,9 +36,9 @@ export function SupportForm() {
 
   if (status === "sent") {
     return (
-      <div className="rounded-2xl border border-[#D4A958] bg-white p-8 text-center">
-        <p className="font-display text-2xl font-semibold text-[#152238]">Message sent</p>
-        <p className="mt-3 text-[#3B5070]">
+      <div className="rounded-2xl border border-[#D4A958]/50 bg-[#152238] p-8 text-center">
+        <p className="text-gold-gradient font-display text-2xl font-semibold">Message sent</p>
+        <p className="mt-3 text-[#9FB3C8]">
           Thank you, {name.split(" ")[0] || "friend"} — we'll reply to {email} as soon as we can.
         </p>
       </div>
@@ -79,7 +79,7 @@ export function SupportForm() {
         onChange={(e) => setMessage(e.target.value)}
         className={fieldClass}
       />
-      {error && <p className="text-sm text-[#D32F2F]">{error}</p>}
+      {error && <p className="text-sm text-[#FF8A80]">{error}</p>}
       <button
         type="submit"
         disabled={status === "sending"}
