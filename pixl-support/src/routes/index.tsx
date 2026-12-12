@@ -74,12 +74,12 @@ const topics: { id: string; icon: typeof UserRound; title: ReactNode; body: Reac
 ];
 
 /*
- * Camera lens with an iris shutter (6 blades). The opening is a regular
- * 6-sided shape; each blade runs
+ * Camera lens with an iris shutter (8 blades). The opening is a regular
+ * 8-sided shape; each blade runs
  * from one corner of the opening, along the next side, out to the lens rim.
  */
 const C = 200;
-const BLADE_COUNT = 6;
+const BLADE_COUNT = 8;
 const RIM = 168; // outer edge of the blades
 const OPENING = 100; // corner radius of the opening
 
