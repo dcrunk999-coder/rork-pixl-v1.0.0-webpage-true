@@ -27,11 +27,18 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0A0A0A]/85 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-[#D4A958]/15 bg-[#152238]/85 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
         <Link to="/" className="flex items-center gap-3">
+          <img
+            src="/images/pixl-icon-navy.png"
+            alt=""
+            width={32}
+            height={32}
+            className="size-8 rounded-[22%] ring-1 ring-[#D4A958]/50"
+          />
           <span className="font-brand text-3xl leading-none text-white">PIXL</span>
-          <span className="text-xs font-medium uppercase tracking-[0.2em] text-zinc-500">
+          <span className="text-xs font-medium uppercase tracking-[0.2em] text-[#6F86A0]">
             Support
           </span>
         </Link>
@@ -42,7 +49,7 @@ export function SiteHeader() {
           aria-label="Open menu"
           aria-expanded={open}
           onClick={() => setOpen(true)}
-          className="rounded-full border border-white/15 p-2.5 text-white transition hover:border-[#E8A838] hover:text-[#E8A838]"
+          className="rounded-full border border-[#E0FBFC]/15 p-2.5 text-[#E0FBFC] transition hover:border-[#D4A958] hover:text-[#EAAC3F]"
         >
           <Menu className="size-5" />
         </button>
@@ -54,16 +61,16 @@ export function SiteHeader() {
             type="button"
             aria-label="Close menu"
             onClick={() => setOpen(false)}
-            className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+            className="absolute inset-0 bg-[#0E1729]/70 backdrop-blur-sm"
           />
-          <div className="absolute top-0 right-0 flex h-full w-72 max-w-[80vw] flex-col border-l border-white/10 bg-[#0A0A0A] p-6">
+          <div className="absolute top-0 right-0 flex h-full w-72 max-w-[80vw] flex-col border-l border-[#D4A958]/20 bg-[#0E1729] p-6">
             <div className="flex items-center justify-between">
               <span className="font-brand text-3xl leading-none text-white">PIXL</span>
               <button
                 type="button"
                 aria-label="Close menu"
                 onClick={() => setOpen(false)}
-                className="rounded-full border border-white/15 p-2 text-white transition hover:border-[#E8A838] hover:text-[#E8A838]"
+                className="rounded-full border border-[#E0FBFC]/15 p-2 text-[#E0FBFC] transition hover:border-[#D4A958] hover:text-[#EAAC3F]"
               >
                 <X className="size-5" />
               </button>
@@ -78,7 +85,9 @@ export function SiteHeader() {
                     to={link.to}
                     className={
                       "rounded-xl px-4 py-3 font-display text-2xl transition " +
-                      (active ? "bg-white/5 text-[#E8A838]" : "text-zinc-300 hover:bg-white/5 hover:text-white")
+                      (active
+                        ? "bg-[#E0FBFC]/5 text-[#EAAC3F]"
+                        : "text-[#9FB3C8] hover:bg-[#E0FBFC]/5 hover:text-[#E0FBFC]")
                     }
                   >
                     {link.label}
@@ -89,7 +98,7 @@ export function SiteHeader() {
 
             <a
               href="mailto:support@onepixlatatime.com"
-              className="mt-auto rounded-xl bg-[#E8A838] px-4 py-3 text-center font-semibold text-black transition hover:bg-[#F5C563]"
+              className="bg-gold-gradient mt-auto rounded-xl px-4 py-3 text-center font-semibold text-[#152238] transition hover:brightness-105"
             >
               Email Support
             </a>

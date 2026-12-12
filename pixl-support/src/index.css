@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap");
 @import "tailwindcss" source(".");
 @import "tw-animate-css";
 
@@ -26,7 +26,7 @@
 
 @theme inline {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
   --font-brand: "A Dripping Marker", ui-sans-serif, system-ui, sans-serif;
 
   --color-border: hsl(var(--border));
@@ -105,34 +105,34 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* PIXL: black canvas, gold accent (from the app's own palette) */
-    --background: 0 0% 3.9%;
-    --foreground: 0 0% 100%;
+    /* PIXL: navy shutter, aqua lens, gold rim (taken from the app icon) */
+    --background: 217.7 45.45% 15.1%;
+    --foreground: 182.1 82.35% 93.33%;
 
-    --card: 0 0% 7.8%;
-    --card-foreground: 0 0% 100%;
+    --card: 217.7 43.43% 19.41%;
+    --card-foreground: 182.1 82.35% 93.33%;
 
-    --popover: 0 0% 7.8%;
-    --popover-foreground: 0 0% 100%;
+    --popover: 217.7 43.43% 19.41%;
+    --popover-foreground: 182.1 82.35% 93.33%;
 
-    --primary: 38 79% 56%;
-    --primary-foreground: 0 0% 4%;
+    --primary: 39.19 59.05% 58.82%;
+    --primary-foreground: 217.7 45.45% 15.1%;
 
-    --secondary: 0 0% 11.8%;
-    --secondary-foreground: 0 0% 100%;
+    --secondary: 217.7 43.43% 19.41%;
+    --secondary-foreground: 182.1 82.35% 93.33%;
 
-    --muted: 0 0% 11.8%;
-    --muted-foreground: 0 0% 62.7%;
+    --muted: 217.7 43.43% 19.41%;
+    --muted-foreground: 210.7 27.15% 70.39%;
 
-    --accent: 38 79% 56%;
-    --accent-foreground: 0 0% 4%;
+    --accent: 38.25 80.28% 58.24%;
+    --accent-foreground: 217.7 45.45% 15.1%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 0 0% 16.5%;
-    --input: 0 0% 16.5%;
-    --ring: 38 79% 56%;
+    --border: 217.2 37.31% 26.27%;
+    --input: 217.2 37.31% 26.27%;
+    --ring: 39.19 59.05% 58.82%;
 
     --radius: 0.75rem;
   }
@@ -145,5 +145,34 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+/* The gold of the icon's PIXL wordmark, light at the top and deep at the bottom. */
+@utility text-gold-gradient {
+  background-image: linear-gradient(180deg, #fbdb93 0%, #eaac3f 55%, #c38525 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-gold-gradient {
+  background-image: linear-gradient(180deg, #fbdb93 0%, #eaac3f 55%, #c38525 100%);
+}
+
+/* Slow turn of the shutter rings behind the hero icon. */
+@keyframes pixl-aperture {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.aperture-spin {
+  animation: pixl-aperture 120s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aperture-spin {
+    animation: none;
   }
 }

@@ -17,16 +17,16 @@ export const Route = createFileRoute("/privacy")({
 
 function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-[#0A0A0A]">
+    <div className="min-h-screen bg-[#152238]">
       <SiteHeader />
       <main className="pt-12">
         <LegalDocView doc={PRIVACY_POLICY} />
       </main>
-      <footer className="border-t border-white/10">
-        <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-6 py-8 text-sm text-zinc-600 sm:flex-row">
+      <footer className="border-t border-[#D4A958]/15 bg-[#0E1729]">
+        <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-6 py-8 text-sm text-[#6F86A0] sm:flex-row">
           <p>© 2026 PIXL. All rights reserved.</p>
           <div className="flex gap-6">
-            <a href="/" className="transition hover:text-[#E8A838]">
+            <a href="/" className="transition hover:text-[#EAAC3F]">
               Support
             </a>
           </div>
