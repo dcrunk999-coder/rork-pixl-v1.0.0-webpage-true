@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 
+import { PixlWordmark } from "@/components/PixlWordmark";
+
 const links = [
   { to: "/", label: "Support" },
   { to: "/privacy", label: "Privacy Policy" },
@@ -30,14 +32,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-[#D4A958]/15 bg-[#152238]/85 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
         <Link to="/" className="flex items-center gap-3">
-          <img
-            src="/images/pixl-icon-navy.png"
-            alt=""
-            width={32}
-            height={32}
-            className="size-8 rounded-[22%] ring-1 ring-[#D4A958]/50"
-          />
-          <span className="font-brand text-3xl leading-none text-white">PIXL</span>
+          <PixlWordmark className="h-5 w-auto" />
           <span className="text-xs font-medium uppercase tracking-[0.2em] text-[#6F86A0]">
             Support
           </span>

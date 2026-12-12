@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Camera, CreditCard, ShieldCheck, UserRound } from "lucide-react";
 import type { ReactNode } from "react";
 
+import { PixlWordmark } from "@/components/PixlWordmark";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SupportForm } from "@/components/SupportForm";
 import { seo } from "@/lib/seo";
@@ -71,33 +72,113 @@ const topics: { id: string; icon: typeof UserRound; title: ReactNode; body: Reac
   },
 ];
 
-/** Six blade edges, each tangent to the inner circle, like the shutter in the app icon. */
-const BLADES = Array.from({ length: 6 }, (_, k) => {
-  const a = (k * Math.PI) / 3;
-  const inner = 118;
-  const half = Math.sqrt(196 * 196 - inner * inner);
-  const cx = 200 + inner * Math.cos(a);
-  const cy = 200 + inner * Math.sin(a);
-  const dx = -Math.sin(a) * half;
-  const dy = Math.cos(a) * half;
-  return {
-    x1: +(cx - dx).toFixed(2),
-    y1: +(cy - dy).toFixed(2),
-    x2: +(cx + dx).toFixed(2),
-    y2: +(cy + dy).toFixed(2),
-  };
+/*
+ * Camera lens with an iris shutter (7 blades, an odd count so the blade edges
+ * never form a star). The opening is a regular 7-sided shape; each blade runs
+ * from one corner of the opening, along the next side, out to the lens rim.
+ */
+const C = 200;
+const BLADE_COUNT = 7;
+const RIM = 168; // outer edge of the blades
+const OPENING = 100; // corner radius of the opening
+
+const pt = (r: number, a: number) => [C + r * Math.cos(a), C + r * Math.sin(a)] as const;
+const f = (n: number) => n.toFixed(2);
+
+/** Where the line from p through q, continued past q, meets the rim circle. */
+function toRim(p: readonly [number, number], q: readonly [number, number]) {
+  const dx = q[0] - p[0];
+  const dy = q[1] - p[1];
+  const ox = q[0] - C;
+  const oy = q[1] - C;
+  const a = dx * dx + dy * dy;
+  const b = 2 * (ox * dx + oy * dy);
+  const c = ox * ox + oy * oy - RIM * RIM;
+  const t = (-b + Math.sqrt(b * b - 4 * a * c)) / (2 * a);
+  return [q[0] + t * dx, q[1] + t * dy] as const;
+}
+
+const corners = Array.from({ length: BLADE_COUNT }, (_, k) =>
+  pt(OPENING, (2 * Math.PI * k) / BLADE_COUNT - Math.PI / 2),
+);
+const rimPoints = corners.map((p, k) => toRim(p, corners[(k + 1) % BLADE_COUNT]));
+
+const BLADE_PATHS = corners.map((_, k) => {
+  const p1 = corners[(k + 1) % BLADE_COUNT];
+  const p2 = corners[(k + 2) % BLADE_COUNT];
+  const q0 = rimPoints[k];
+  const q1 = rimPoints[(k + 1) % BLADE_COUNT];
+  return `M${f(p1[0])} ${f(p1[1])}L${f(q0[0])} ${f(q0[1])}A${RIM} ${RIM} 0 0 1 ${f(q1[0])} ${f(q1[1])}L${f(p2[0])} ${f(p2[1])}Z`;
 });
 
-function ApertureRings() {
+const OPENING_PATH = `M${corners.map((p) => `${f(p[0])} ${f(p[1])}`).join("L")}Z`;
+
+const TICKS = Array.from({ length: 72 }, (_, i) => {
+  const a = (2 * Math.PI * i) / 72;
+  const long = i % 6 === 0;
+  const [x1, y1] = pt(long ? 180 : 184, a);
+  const [x2, y2] = pt(191, a);
+  return { x1: f(x1), y1: f(y1), x2: f(x2), y2: f(y2), long };
+});
+
+function ShutterLens() {
   return (
-    <svg viewBox="0 0 400 400" className="aperture-spin h-full w-full" aria-hidden>
-      <g fill="none" stroke="#D4A958" strokeLinecap="round">
-        <circle cx="200" cy="200" r="196" strokeWidth="1.25" strokeOpacity="0.45" />
-        <circle cx="200" cy="200" r="186" strokeWidth="0.75" strokeOpacity="0.25" />
-        {BLADES.map((b, i) => (
-          <line key={i} {...b} strokeWidth="1.25" strokeOpacity="0.35" />
+    <svg viewBox="0 0 400 400" className="h-full w-full" aria-hidden>
+      <defs>
+        <radialGradient id="lens-glass" cx="0.42" cy="0.38" r="0.7">
+          <stop offset="0" stopColor="#24456B" />
+          <stop offset="0.6" stopColor="#14243D" />
+          <stop offset="1" stopColor="#0B1424" />
+        </radialGradient>
+        <linearGradient id="lens-rim" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#FBDB93" />
+          <stop offset="0.55" stopColor="#EAAC3F" />
+          <stop offset="1" stopColor="#C38525" />
+        </linearGradient>
+      </defs>
+
+      {/* Lens barrel (still) */}
+      <circle cx={C} cy={C} r="197" fill="#0E1729" stroke="url(#lens-rim)" strokeWidth="3" />
+      <circle cx={C} cy={C} r="174" fill="#101B30" stroke="#D4A958" strokeOpacity="0.5" strokeWidth="1.5" />
+
+      {/* Focus ring ticks and iris blades turn together */}
+      <g className="aperture-spin" style={{ transformOrigin: "200px 200px" }}>
+        {TICKS.map((t, i) => (
+          <line
+            key={i}
+            x1={t.x1}
+            y1={t.y1}
+            x2={t.x2}
+            y2={t.y2}
+            stroke="#D4A958"
+            strokeOpacity={t.long ? 0.9 : 0.4}
+            strokeWidth={t.long ? 2 : 1}
+            strokeLinecap="round"
+          />
         ))}
+        {BLADE_PATHS.map((d, i) => (
+          <path
+            key={i}
+            d={d}
+            fill={i % 2 === 0 ? "#1C2C47" : "#22375A"}
+            stroke="#D4A958"
+            strokeOpacity="0.7"
+            strokeWidth="1.5"
+            strokeLinejoin="round"
+          />
+        ))}
+        <path d={OPENING_PATH} fill="url(#lens-glass)" />
       </g>
+
+      {/* Glass reflection (still, so the light stays put while the iris turns) */}
+      <path
+        d="M138 150 A80 80 0 0 1 222 112"
+        fill="none"
+        stroke="#E0FBFC"
+        strokeOpacity="0.35"
+        strokeWidth="5"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
@@ -118,21 +199,17 @@ function SupportPage() {
                 "radial-gradient(55% 70% at 50% 0%, rgba(224,251,252,0.10), transparent 70%), radial-gradient(40% 50% at 50% 12%, rgba(212,169,88,0.14), transparent 70%)",
             }}
           />
-          {/* Shutter rings, centred on the icon (pt-16 + half of h-36 = 136px) */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute top-[136px] left-1/2 size-[440px] -translate-x-1/2 -translate-y-1/2 sm:top-[152px]"
-          >
-            <ApertureRings />
-          </div>
-          <div className="relative mx-auto max-w-5xl px-6 pt-16 pb-16 text-center sm:pt-20">
-            <img
-              src="/images/pixl-icon-navy.png"
-              alt="PIXL"
-              width={144}
-              height={144}
-              className="mx-auto mb-12 h-36 w-36 rounded-[22%] shadow-[0_0_0_1px_rgba(212,169,88,0.55),0_18px_60px_-10px_rgba(212,169,88,0.45)]"
-            />
+          <div className="relative mx-auto max-w-5xl px-6 pt-14 pb-16 text-center sm:pt-16">
+            {/* Spinning lens with PIXL in the middle */}
+            <div className="relative mx-auto mb-10 aspect-square w-[280px] rounded-full shadow-[0_24px_80px_-20px_rgba(212,169,88,0.45)] sm:w-[340px]">
+              <ShutterLens />
+              <div className="absolute inset-0 flex items-center justify-center">
+                <PixlWordmark
+                  variant="gold"
+                  className="h-auto w-[42%] drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]"
+                />
+              </div>
+            </div>
             <p className="text-xs font-medium tracking-[0.3em] text-[#EAAC3F] uppercase">
               PIXL Support
             </p>
