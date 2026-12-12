@@ -27,9 +27,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       ],
       links: [
         { rel: "stylesheet", href: appCss },
-        { rel: "icon", type: "image/png", sizes: "64x64", href: "/pixl-favicon-rounded.png" },
-        { rel: "icon", type: "image/png", sizes: "192x192", href: "/pixl-favicon-rounded-192.png" },
-        { rel: "apple-touch-icon", href: "/icon.png" },
+        { rel: "icon", type: "image/png", sizes: "64x64", href: "/pixl-logo-rounded-64.png" },
+        { rel: "icon", type: "image/png", sizes: "192x192", href: "/pixl-logo-rounded-192.png" },
+        { rel: "apple-touch-icon", href: "/pixl-logo-512.png" },
         ...(url === undefined ? [] : [{ rel: "canonical", href: url }]),
       ],
     };
@@ -83,7 +83,7 @@ function ErrorHead() {
       <meta name="robots" content="noindex" />
       <title>Something went wrong</title>
       <link rel="stylesheet" href={appCss} />
-      <link rel="icon" type="image/png" href="/pixl-favicon-rounded.png" />
+      <link rel="icon" type="image/png" href="/pixl-logo-rounded-64.png" />
     </>
   );
 }

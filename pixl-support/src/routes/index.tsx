@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { PixlWordmark } from "@/components/PixlWordmark";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SupportForm } from "@/components/SupportForm";
+import { BLADE_PATHS, C, OPENING_PATH, TICKS } from "@/lib/lens-geometry";
 import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
@@ -77,51 +78,8 @@ const topics: { id: string; icon: typeof UserRound; title: ReactNode; body: Reac
  * Camera lens with an iris shutter (8 blades). The opening is a regular
  * 8-sided shape; each blade runs
  * from one corner of the opening, along the next side, out to the lens rim.
+ * The opening rests with a flat edge at the top and bottom.
  */
-const C = 200;
-const BLADE_COUNT = 8;
-const RIM = 168; // outer edge of the blades
-const OPENING = 100; // corner radius of the opening
-
-const pt = (r: number, a: number) => [C + r * Math.cos(a), C + r * Math.sin(a)] as const;
-const f = (n: number) => n.toFixed(2);
-
-/** Where the line from p through q, continued past q, meets the rim circle. */
-function toRim(p: readonly [number, number], q: readonly [number, number]) {
-  const dx = q[0] - p[0];
-  const dy = q[1] - p[1];
-  const ox = q[0] - C;
-  const oy = q[1] - C;
-  const a = dx * dx + dy * dy;
-  const b = 2 * (ox * dx + oy * dy);
-  const c = ox * ox + oy * oy - RIM * RIM;
-  const t = (-b + Math.sqrt(b * b - 4 * a * c)) / (2 * a);
-  return [q[0] + t * dx, q[1] + t * dy] as const;
-}
-
-const corners = Array.from({ length: BLADE_COUNT }, (_, k) =>
-  pt(OPENING, (2 * Math.PI * k) / BLADE_COUNT - Math.PI / 2),
-);
-const rimPoints = corners.map((p, k) => toRim(p, corners[(k + 1) % BLADE_COUNT]));
-
-const BLADE_PATHS = corners.map((_, k) => {
-  const p1 = corners[(k + 1) % BLADE_COUNT];
-  const p2 = corners[(k + 2) % BLADE_COUNT];
-  const q0 = rimPoints[k];
-  const q1 = rimPoints[(k + 1) % BLADE_COUNT];
-  return `M${f(p1[0])} ${f(p1[1])}L${f(q0[0])} ${f(q0[1])}A${RIM} ${RIM} 0 0 1 ${f(q1[0])} ${f(q1[1])}L${f(p2[0])} ${f(p2[1])}Z`;
-});
-
-const OPENING_PATH = `M${corners.map((p) => `${f(p[0])} ${f(p[1])}`).join("L")}Z`;
-
-const TICKS = Array.from({ length: 72 }, (_, i) => {
-  const a = (2 * Math.PI * i) / 72;
-  const long = i % 6 === 0;
-  const [x1, y1] = pt(long ? 180 : 184, a);
-  const [x2, y2] = pt(191, a);
-  return { x1: f(x1), y1: f(y1), x2: f(x2), y2: f(y2), long };
-});
-
 function ShutterLens() {
   return (
     <svg viewBox="0 0 400 400" className="h-full w-full" aria-hidden>

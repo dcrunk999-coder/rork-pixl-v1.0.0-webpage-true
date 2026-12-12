@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="82 82 236 236" width="512" height="512">
+<defs>
+<radialGradient id="glass" cx="0.42" cy="0.38" r="0.7"><stop offset="0" stop-color="#24456B"/><stop offset="0.6" stop-color="#14243D"/><stop offset="1" stop-color="#0B1424"/></radialGradient>
+<linearGradient id="gold" x1="0" y1="-729" x2="0" y2="29" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FBDB93"/><stop offset="0.55" stop-color="#EAAC3F"/><stop offset="1" stop-color="#C38525"/></linearGradient>
+
+</defs>
+<g>
+<rect x="82" y="82" width="236" height="236" fill="#101B30"/>
+<path d="M292.39 161.73L364.55 233.89A168 168 0 0 1 292.39 340.32L292.39 238.27Z" fill="#1C2C47" stroke="#D4A958" stroke-opacity="0.7" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M292.39 238.27L292.39 340.32A168 168 0 0 1 166.11 364.55L238.27 292.39Z" fill="#22375A" stroke="#D4A958" stroke-opacity="0.7" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M238.27 292.39L166.11 364.55A168 168 0 0 1 59.68 292.39L161.73 292.39Z" fill="#1C2C47" stroke="#D4A958" stroke-opacity="0.7" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M161.73 292.39L59.68 292.39A168 168 0 0 1 35.45 166.11L107.61 238.27Z" fill="#22375A" stroke="#D4A958" stroke-opacity="0.7" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M107.61 238.27L35.45 166.11A168 168 0 0 1 107.61 59.68L107.61 161.73Z" fill="#1C2C47" stroke="#D4A958" stroke-opacity="0.7" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M107.61 161.73L107.61 59.68A168 168 0 0 1 233.89 35.45L161.73 107.61Z" fill="#22375A" stroke="#D4A958" stroke-opacity="0.7" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M161.73 107.61L233.89 35.45A168 168 0 0 1 340.32 107.61L238.27 107.61Z" fill="#1C2C47" stroke="#D4A958" stroke-opacity="0.7" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M238.27 107.61L340.32 107.61A168 168 0 0 1 364.55 233.89L292.39 161.73Z" fill="#22375A" stroke="#D4A958" stroke-opacity="0.7" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M238.27 107.61L292.39 161.73L292.39 238.27L238.27 292.39L161.73 292.39L107.61 238.27L107.61 161.73L161.73 107.61Z" fill="url(#glass)"/>
+<path transform="translate(120.26915707389527 220.24359450427033) scale(0.05783884144077238)" d="M263 -700C199 -700 169 -659 169 -596C169 -558 188 -538 228 -538H672C722 -538 746 -516 746 -478C746 -418 711 -380 638 -380H194C144 -380 115 -352 104 -298L54 -66C52 -58 52 -52 52 -45C52 -10 75 9 121 9C176 9 210 -17 221 -66L253 -217H604C804 -217 918 -331 918 -496C918 -635 844 -700 707 -700ZM1174 -634C1175 -641 1176 -648 1176 -655C1176 -690 1153 -709 1107 -709C1051 -709 1017 -683 1007 -634L886 -66C884 -58 884 -51 884 -45C884 -9 906 9 953 9C1008 9 1042 -17 1053 -66ZM1406 -684C1389 -702 1371 -709 1351 -709C1293 -709 1251 -657 1251 -608C1251 -590 1258 -573 1273 -557L1461 -362L1161 -143C1119 -112 1110 -93 1110 -63C1110 -25 1137 9 1180 9C1201 9 1222 2 1246 -17L1568 -253L1786 -17C1803 2 1821 9 1842 9C1900 9 1942 -43 1942 -92C1942 -110 1934 -127 1919 -143L1720 -352L2003 -557C2045 -587 2054 -607 2054 -637C2054 -675 2027 -709 1983 -709C1963 -709 1942 -702 1917 -684L1612 -459ZM2280 -634C2282 -642 2283 -649 2283 -656C2283 -691 2259 -709 2213 -709C2158 -709 2124 -683 2114 -634L1997 -81C1995 -70 1993 -61 1993 -52C1993 -17 2013 0 2053 0H2610C2674 0 2705 -41 2705 -104C2705 -142 2685 -162 2646 -162H2180Z" fill="url(#gold)" stroke="url(#gold)" stroke-width="22" stroke-linejoin="round"/>
+</g>
+</svg>
