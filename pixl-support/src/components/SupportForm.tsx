@@ -39,7 +39,7 @@ export function SupportForm() {
       <div className="rounded-2xl border border-[#D4A958]/50 bg-[#152238] p-8 text-center">
         <p className="text-gold-gradient font-display text-2xl font-semibold">Message sent</p>
         <p className="mt-3 text-[#9FB3C8]">
-          Thank you, {name.split(" ")[0] || "friend"} — we'll reply to {email} as soon as we can.
+          Thank you, {name.split(" ")[0] || "friend"}. We'll reply to {email} as soon as we can.
         </p>
       </div>
     );
