@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 
 import { PixlWordmark } from "@/components/PixlWordmark";
 import { proPlacement } from "@/lib/pro-placement";
-import { PRO_PATH } from "@/lib/pro-wordmark";
+import { PRO_BASELINE, PRO_GLYPHS } from "@/lib/pro-wordmark";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SupportForm } from "@/components/SupportForm";
 import { BLADE_PATHS, C, OPENING_PATH, TICKS } from "@/lib/lens-geometry";
@@ -136,25 +136,39 @@ function ShutterLens() {
 
       {/* "Pro" (Pinyon Script outlines) under the lower right of the centred PIXL,
           with a small gap. Static, and inside the circle the spinning opening
-          always covers, so the blades never cross it. PIXL's exact gold stops,
-          compressed into the middle 70% of the letters so the fade reads as
-          strongly on the thin script as on PIXL's bold letters. */}
+          always covers, so the blades never cross it. Each letter fades with
+          PIXL's exact gold, from its own top to the baseline, as each PIXL
+          letter does. */}
       <defs>
-        <linearGradient id="pro-gold" x1="0" y1={PRO.y + PRO.height * 0.15} x2="0" y2={PRO.y + PRO.height * 0.85} gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#FBDB93" />
-          <stop offset="0.55" stopColor="#EAAC3F" />
-          <stop offset="1" stopColor="#C38525" />
-        </linearGradient>
+        {PRO_GLYPHS.map((g, i) => (
+          <linearGradient
+            key={i}
+            id={`pro-gold-${i}`}
+            x1="0"
+            y1={PRO.y + g.top * PRO.scale}
+            x2="0"
+            y2={PRO.y + PRO_BASELINE * PRO.scale}
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop offset="0" stopColor="#FBDB93" />
+            <stop offset="0.55" stopColor="#EAAC3F" />
+            <stop offset="1" stopColor="#C38525" />
+          </linearGradient>
+        ))}
       </defs>
-      <path
-        d={PRO_PATH}
-        transform={`translate(${PRO.x} ${PRO.y}) scale(${PRO.scale})`}
-        fill="url(#pro-gold)"
-        stroke="url(#pro-gold)"
-        strokeWidth={36}
-        strokeLinejoin="round"
-        style={{ filter: "drop-shadow(0 2px 8px rgba(0,0,0,0.5))" }}
-      />
+      <g style={{ filter: "drop-shadow(0 2px 8px rgba(0,0,0,0.5))" }}>
+        {PRO_GLYPHS.map((g, i) => (
+          <path
+            key={i}
+            d={g.d}
+            transform={`translate(${PRO.x} ${PRO.y}) scale(${PRO.scale})`}
+            fill={`url(#pro-gold-${i})`}
+            stroke={`url(#pro-gold-${i})`}
+            strokeWidth={36}
+            strokeLinejoin="round"
+          />
+        ))}
+      </g>
 
     </svg>
   );

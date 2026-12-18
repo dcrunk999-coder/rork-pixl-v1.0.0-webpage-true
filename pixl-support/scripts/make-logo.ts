@@ -14,7 +14,7 @@ import { join } from "node:path";
 import { BLADE_PATHS, C, OPENING_PATH } from "../src/lib/lens-geometry";
 import { PIXL_WORDMARK_PATH, PIXL_WORDMARK_VIEWBOX } from "../src/lib/pixl-wordmark";
 import { proPlacement } from "../src/lib/pro-placement";
-import { PRO_PATH } from "../src/lib/pro-wordmark";
+import { PRO_BASELINE, PRO_GLYPHS } from "../src/lib/pro-wordmark";
 
 const PUBLIC = join(import.meta.dir, "..", "public");
 const HALF = 118; // half the crop: corners stay inside the blades (rim 168)
@@ -35,7 +35,7 @@ function logoSvg(rounded: boolean) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x0} ${x0} ${side} ${side}" width="512" height="512">
 <defs>
 <radialGradient id="glass" cx="0.42" cy="0.38" r="0.7"><stop offset="0" stop-color="#24456B"/><stop offset="0.6" stop-color="#14243D"/><stop offset="1" stop-color="#0B1424"/></radialGradient>
-<linearGradient id="pro-gold" x1="0" y1="${pro.y + pro.height * 0.15}" x2="0" y2="${pro.y + pro.height * 0.85}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FBDB93"/><stop offset="0.55" stop-color="#EAAC3F"/><stop offset="1" stop-color="#C38525"/></linearGradient>
+${PRO_GLYPHS.map((g, i) => `<linearGradient id="pro-gold-${i}" x1="0" y1="${pro.y + g.top * pro.scale}" x2="0" y2="${pro.y + PRO_BASELINE * pro.scale}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FBDB93"/><stop offset="0.55" stop-color="#EAAC3F"/><stop offset="1" stop-color="#C38525"/></linearGradient>`).join("\n")}
 <linearGradient id="gold" x1="0" y1="${wy}" x2="0" y2="${wy + wh}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FBDB93"/><stop offset="0.55" stop-color="#EAAC3F"/><stop offset="1" stop-color="#C38525"/></linearGradient>
 ${clip}
 </defs>
@@ -44,7 +44,7 @@ ${clip}
 ${BLADE_PATHS.map((d, i) => `<path d="${d}" fill="${i % 2 === 0 ? "#1C2C47" : "#22375A"}" stroke="#D4A958" stroke-opacity="0.7" stroke-width="1.5" stroke-linejoin="round"/>`).join("\n")}
 <path d="${OPENING_PATH}" fill="url(#glass)"/>
 <path transform="translate(${tx} ${ty}) scale(${scale})" d="${PIXL_WORDMARK_PATH}" fill="url(#gold)" stroke="url(#gold)" stroke-width="22" stroke-linejoin="round"/>
-<path transform="translate(${pro.x} ${pro.y}) scale(${pro.scale})" d="${PRO_PATH}" fill="url(#pro-gold)" stroke="url(#pro-gold)" stroke-width="36" stroke-linejoin="round"/>
+${PRO_GLYPHS.map((g, i) => `<path transform="translate(${pro.x} ${pro.y}) scale(${pro.scale})" d="${g.d}" fill="url(#pro-gold-${i})" stroke="url(#pro-gold-${i})" stroke-width="36" stroke-linejoin="round"/>`).join("\n")}
 </g>
 </svg>`;
 }

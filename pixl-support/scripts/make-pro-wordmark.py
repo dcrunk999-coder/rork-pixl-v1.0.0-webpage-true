@@ -37,9 +37,13 @@ class Points(BasePen):
     def _closePath(s): pass
 
 rec = DecomposingRecordingPen(gs)
+glyph_recs = []
 x = 0
 for n in names:
     gs[n].draw(TransformPen(rec, (1, 0, 0, -1, x, 0)))  # flip y: SVG is y-down
+    g = DecomposingRecordingPen(gs)
+    gs[n].draw(TransformPen(g, (1, 0, 0, -1, x, 0)))
+    glyph_recs.append(g)
     x += font["hmtx"][n][0]
 
 pp = Points(gs); rec.replay(pp)
@@ -50,6 +54,16 @@ x0, y0, x1, y1 = min(xs), min(ys), max(xs), max(ys)
 svg = SVGPathPen(gs, ntos=lambda v: f"{v:.1f}".rstrip("0").rstrip("."))
 rec.replay(TransformPen(svg, (1, 0, 0, 1, -x0, -y0)))
 pts = sorted({(round(px - x0, 1), round(py - y0, 1)) for px, py in pp.pts})
+
+# Each letter on its own, with its ink top, so each can fade top to baseline
+# like every PIXL letter does.
+glyphs = []
+for g in glyph_recs:
+    gp = Points(gs); g.replay(gp)
+    gsvg = SVGPathPen(gs, ntos=lambda v: f"{v:.1f}".rstrip("0").rstrip("."))
+    g.replay(TransformPen(gsvg, (1, 0, 0, 1, -x0, -y0)))
+    glyphs.append((min(p[1] for p in gp.pts) - y0, gsvg.getCommands()))
+baseline = -y0
 
 def cross(o, a, b): return (a[0]-o[0])*(b[1]-o[1]) - (a[1]-o[1])*(b[0]-o[0])
 lo, up = [], []
@@ -67,6 +81,10 @@ with open(out, "w") as f:
     f.write("// Coordinates are font units with (0,0) at the top-left of the letters.\n")
     f.write(f"export const PRO_WIDTH = {x1 - x0:.1f};\nexport const PRO_HEIGHT = {y1 - y0:.1f};\n")
     f.write(f"export const PRO_PATH = \"{svg.getCommands()}\";\n")
+    f.write(f"/** The baseline the letters sit on. */\nexport const PRO_BASELINE = {baseline:.1f};\n")
+    f.write("/** Each letter with the y of its own top. */\nexport const PRO_GLYPHS: ReadonlyArray<{ top: number; d: string }> = [\n")
+    f.write("".join(f"  {{ top: {t:.1f}, d: \"{d}\" }},\n" for t, d in glyphs))
+    f.write("];\n")
     f.write("export const PRO_HULL: ReadonlyArray<readonly [number, number]> = [\n")
     f.write("".join(f"  [{a}, {b}],\n" for a, b in hull))
     f.write("];\n")
