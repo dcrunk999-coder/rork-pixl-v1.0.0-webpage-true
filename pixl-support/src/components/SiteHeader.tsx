@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 
-import { PixlWordmark } from "@/components/PixlWordmark";
+import { PixlProWordmark } from "@/components/PixlProWordmark";
 
 const links = [
   { to: "/", label: "Support" },
@@ -32,7 +32,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-[#D4A958]/15 bg-[#152238]/85 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
         <Link to="/" className="flex items-center gap-3">
-          <PixlWordmark variant="gold" className="h-5 w-auto" />
+          <PixlProWordmark className="h-9 w-auto" />
           <span className="text-xs font-medium uppercase tracking-[0.2em] text-[#6F86A0]">
             Support
           </span>
@@ -60,7 +60,7 @@ export function SiteHeader() {
           />
           <div className="absolute top-0 right-0 flex h-full w-72 max-w-[80vw] flex-col border-l border-[#D4A958]/20 bg-[#0E1729] p-6">
             <div className="flex items-center justify-between">
-              <PixlWordmark variant="gold" className="h-6 w-auto" />
+              <PixlProWordmark className="h-11 w-auto" />
               <button
                 type="button"
                 aria-label="Close menu"

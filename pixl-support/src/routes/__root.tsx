@@ -21,8 +21,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       meta: [
         { charSet: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1.0" },
-        ...seo(ctx, { title: "PIXL Support" }).meta,
-        { property: "og:site_name", content: "PIXL Support" },
+        ...seo(ctx, { title: "PIXL Pro Support" }).meta,
+        { property: "og:site_name", content: "PIXL Pro Support" },
         ...(url === undefined ? [] : [{ property: "og:url", content: url }]),
       ],
       links: [

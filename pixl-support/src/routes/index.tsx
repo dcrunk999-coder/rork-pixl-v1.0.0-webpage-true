@@ -13,9 +13,9 @@ import { seo } from "@/lib/seo";
 export const Route = createFileRoute("/")({
   head: (ctx) =>
     seo(ctx, {
-      title: "PIXL Support",
+      title: "PIXL Pro Support",
       description:
-        "Support for the PIXL app: accounts and sign-in, payments and refunds, PIXL Pro earnings, and privacy.",
+        "Support for the PIXL Pro app: accounts and sign-in, payments and refunds, PIXL Pro earnings, and privacy.",
     }),
   component: SupportPage,
 });
@@ -27,7 +27,7 @@ const topics: { id: string; icon: typeof UserRound; title: ReactNode; body: Reac
     title: "Account & Sign-In",
     body: (
       <>
-        Sign in with Apple or Google from the PIXL app. To delete your account, open the app's
+        Sign in with Apple or Google from the PIXL Pro app. To delete your account, open the app's
         Settings and tap <strong className="text-[#E0FBFC]">Delete Account</strong> — everything is
         removed, and Apple or Google access is cancelled with it.
       </>
@@ -66,7 +66,7 @@ const topics: { id: string; icon: typeof UserRound; title: ReactNode; body: Reac
     title: "Privacy & Your Data",
     body: (
       <>
-        What PIXL collects, why, and how to have it removed is described in our{" "}
+        What PIXL Pro collects, why, and how to have it removed is described in our{" "}
         <Link to="/privacy" className="text-[#EAAC3F] underline underline-offset-4">
           Privacy Policy
         </Link>
@@ -203,7 +203,7 @@ function SupportPage() {
               </div>
             </div>
             <p className="text-xs font-medium tracking-[0.3em] text-[#EAAC3F] uppercase">
-              PIXL Support
+              PIXL Pro Support
             </p>
             <h1 className="mt-5 font-display text-5xl font-semibold tracking-tight text-[#E0FBFC] sm:text-6xl">
               How can we <span className="text-gold-gradient">help?</span>
@@ -254,7 +254,7 @@ function SupportPage() {
               Send Us A Message
             </h2>
             <p className="mt-2 text-[#9FB3C8]">
-              Write here and it lands directly in the PIXL support inbox.
+              Write here and it lands directly in the PIXL Pro support inbox.
             </p>
             <div className="mt-6">
               <SupportForm />
@@ -265,7 +265,7 @@ function SupportPage() {
 
       <footer className="border-t border-[#D4A958]/15 bg-[#0E1729]">
         <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-6 py-8 text-sm text-[#6F86A0] sm:flex-row">
-          <p>© 2026 PIXL. All rights reserved.</p>
+          <p>© 2026 PIXL Pro. All rights reserved.</p>
           <div className="flex gap-6">
             <Link to="/" className="transition hover:text-[#EAAC3F]">
               Support
