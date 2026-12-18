@@ -40,6 +40,7 @@ ${clip}
 ${BLADE_PATHS.map((d, i) => `<path d="${d}" fill="${i % 2 === 0 ? "#1C2C47" : "#22375A"}" stroke="#D4A958" stroke-opacity="0.7" stroke-width="1.5" stroke-linejoin="round"/>`).join("\n")}
 <path d="${OPENING_PATH}" fill="url(#glass)"/>
 <path transform="translate(${tx} ${ty}) scale(${scale})" d="${PIXL_WORDMARK_PATH}" fill="url(#gold)" stroke="url(#gold)" stroke-width="22" stroke-linejoin="round"/>
+<text x="278" y="241" text-anchor="end" font-family="'Cormorant Garamond', Georgia, serif" font-size="28" font-style="italic" font-weight="600" fill="url(#gold)">Pro</text>
 </g>
 </svg>`;
 }
@@ -52,7 +53,7 @@ const page = await browser.newPage({ deviceScaleFactor: 1 });
 
 async function render(svg: string, size: number, name: string) {
   await page.setViewportSize({ width: size, height: size });
-  const html = `<html><body style="margin:0;background:transparent">${svg.replace('width="512" height="512"', `width="${size}" height="${size}"`)}</body></html>`;
+  const html = `<html><head><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet"></head><body style="margin:0;background:transparent">${svg.replace('width="512" height="512"', `width="${size}" height="${size}"`)}</body></html>`;
   await page.setContent(html);
   await page.locator("svg").screenshot({ path: join(PUBLIC, name), omitBackground: true });
   console.log(name, size);

@@ -129,6 +129,19 @@ function ShutterLens() {
         <path d={OPENING_PATH} fill="url(#lens-glass)" />
       </g>
 
+      {/* "Pro" at the lower right of the centred PIXL. Static, and inside the
+          circle the spinning opening always covers, so the blades never cross it. */}
+      <text
+        x={278}
+        y={241}
+        textAnchor="end"
+        fontSize={28}
+        fill="url(#lens-rim)"
+        style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontStyle: "italic", fontWeight: 600 }}
+      >
+        Pro
+      </text>
+
     </svg>
   );
 }
