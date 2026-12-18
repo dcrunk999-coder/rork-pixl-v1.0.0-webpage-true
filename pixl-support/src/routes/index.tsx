@@ -136,10 +136,11 @@ function ShutterLens() {
 
       {/* "Pro" (Pinyon Script outlines) under the lower right of the centred PIXL,
           with a small gap. Static, and inside the circle the spinning opening
-          always covers, so the blades never cross it. Same gold fade as PIXL,
-          top of the letters to the bottom. */}
+          always covers, so the blades never cross it. PIXL's exact gold stops,
+          compressed into the middle 70% of the letters so the fade reads as
+          strongly on the thin script as on PIXL's bold letters. */}
       <defs>
-        <linearGradient id="pro-gold" x1="0" y1={PRO.y} x2="0" y2={PRO.y + PRO.height} gradientUnits="userSpaceOnUse">
+        <linearGradient id="pro-gold" x1="0" y1={PRO.y + PRO.height * 0.15} x2="0" y2={PRO.y + PRO.height * 0.85} gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor="#FBDB93" />
           <stop offset="0.55" stopColor="#EAAC3F" />
           <stop offset="1" stopColor="#C38525" />
@@ -149,6 +150,9 @@ function ShutterLens() {
         d={PRO_PATH}
         transform={`translate(${PRO.x} ${PRO.y}) scale(${PRO.scale})`}
         fill="url(#pro-gold)"
+        stroke="url(#pro-gold)"
+        strokeWidth={36}
+        strokeLinejoin="round"
         style={{ filter: "drop-shadow(0 2px 8px rgba(0,0,0,0.5))" }}
       />
 
