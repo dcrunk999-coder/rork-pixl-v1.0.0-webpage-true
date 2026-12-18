@@ -13,6 +13,8 @@ import { join } from "node:path";
 
 import { BLADE_PATHS, C, OPENING_PATH } from "../src/lib/lens-geometry";
 import { PIXL_WORDMARK_PATH, PIXL_WORDMARK_VIEWBOX } from "../src/lib/pixl-wordmark";
+import { proPlacement } from "../src/lib/pro-placement";
+import { PRO_PATH } from "../src/lib/pro-wordmark";
 
 const PUBLIC = join(import.meta.dir, "..", "public");
 const HALF = 118; // half the crop: corners stay inside the blades (rim 168)
@@ -26,12 +28,14 @@ function logoSvg(rounded: boolean) {
   const scale = wordWidth / ww;
   const tx = C - wordWidth / 2 - wx * scale;
   const ty = C - (wh * scale) / 2 - wy * scale;
+  const pro = proPlacement(wordWidth);
   const clip = rounded
     ? `<clipPath id="corner"><rect x="${x0}" y="${x0}" width="${side}" height="${side}" rx="${side * RADIUS}"/></clipPath>`
     : "";
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x0} ${x0} ${side} ${side}" width="512" height="512">
 <defs>
 <radialGradient id="glass" cx="0.42" cy="0.38" r="0.7"><stop offset="0" stop-color="#24456B"/><stop offset="0.6" stop-color="#14243D"/><stop offset="1" stop-color="#0B1424"/></radialGradient>
+<linearGradient id="pro-gold" x1="0" y1="${pro.y}" x2="0" y2="${pro.y + pro.height}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FBDB93"/><stop offset="0.55" stop-color="#EAAC3F"/><stop offset="1" stop-color="#C38525"/></linearGradient>
 <linearGradient id="gold" x1="0" y1="${wy}" x2="0" y2="${wy + wh}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FBDB93"/><stop offset="0.55" stop-color="#EAAC3F"/><stop offset="1" stop-color="#C38525"/></linearGradient>
 ${clip}
 </defs>
@@ -40,7 +44,7 @@ ${clip}
 ${BLADE_PATHS.map((d, i) => `<path d="${d}" fill="${i % 2 === 0 ? "#1C2C47" : "#22375A"}" stroke="#D4A958" stroke-opacity="0.7" stroke-width="1.5" stroke-linejoin="round"/>`).join("\n")}
 <path d="${OPENING_PATH}" fill="url(#glass)"/>
 <path transform="translate(${tx} ${ty}) scale(${scale})" d="${PIXL_WORDMARK_PATH}" fill="url(#gold)" stroke="url(#gold)" stroke-width="22" stroke-linejoin="round"/>
-<text x="278" y="241" text-anchor="end" font-family="'Cormorant Garamond', Georgia, serif" font-size="28" font-style="italic" font-weight="600" fill="url(#gold)">Pro</text>
+<path transform="translate(${pro.x} ${pro.y}) scale(${pro.scale})" d="${PRO_PATH}" fill="url(#pro-gold)"/>
 </g>
 </svg>`;
 }
@@ -53,7 +57,7 @@ const page = await browser.newPage({ deviceScaleFactor: 1 });
 
 async function render(svg: string, size: number, name: string) {
   await page.setViewportSize({ width: size, height: size });
-  const html = `<html><head><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet"></head><body style="margin:0;background:transparent">${svg.replace('width="512" height="512"', `width="${size}" height="${size}"`)}</body></html>`;
+  const html = `<html><head></head><body style="margin:0;background:transparent">${svg.replace('width="512" height="512"', `width="${size}" height="${size}"`)}</body></html>`;
   await page.setContent(html);
   await page.locator("svg").screenshot({ path: join(PUBLIC, name), omitBackground: true });
   console.log(name, size);

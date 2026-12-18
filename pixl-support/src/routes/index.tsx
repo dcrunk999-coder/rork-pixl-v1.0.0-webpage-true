@@ -3,6 +3,8 @@ import { ArrowRight, Camera, CreditCard, ShieldCheck, UserRound } from "lucide-r
 import type { ReactNode } from "react";
 
 import { PixlWordmark } from "@/components/PixlWordmark";
+import { proPlacement } from "@/lib/pro-placement";
+import { PRO_PATH } from "@/lib/pro-wordmark";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SupportForm } from "@/components/SupportForm";
 import { BLADE_PATHS, C, OPENING_PATH, TICKS } from "@/lib/lens-geometry";
@@ -80,6 +82,9 @@ const topics: { id: string; icon: typeof UserRound; title: ReactNode; body: Reac
  * from one corner of the opening, along the next side, out to the lens rim.
  * The opening rests with a flat edge at the top and bottom.
  */
+// PIXL is 42% of the lens wide (see the hero below).
+const PRO = proPlacement(400 * 0.42);
+
 function ShutterLens() {
   return (
     <svg viewBox="0 0 400 400" className="h-full w-full" aria-hidden>
@@ -129,18 +134,23 @@ function ShutterLens() {
         <path d={OPENING_PATH} fill="url(#lens-glass)" />
       </g>
 
-      {/* "Pro" at the lower right of the centred PIXL. Static, and inside the
-          circle the spinning opening always covers, so the blades never cross it. */}
-      <text
-        x={278}
-        y={241}
-        textAnchor="end"
-        fontSize={28}
-        fill="url(#lens-rim)"
-        style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontStyle: "italic", fontWeight: 600 }}
-      >
-        Pro
-      </text>
+      {/* "Pro" (Pinyon Script outlines) under the lower right of the centred PIXL,
+          with a small gap. Static, and inside the circle the spinning opening
+          always covers, so the blades never cross it. Same gold fade as PIXL,
+          top of the letters to the bottom. */}
+      <defs>
+        <linearGradient id="pro-gold" x1="0" y1={PRO.y} x2="0" y2={PRO.y + PRO.height} gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#FBDB93" />
+          <stop offset="0.55" stopColor="#EAAC3F" />
+          <stop offset="1" stopColor="#C38525" />
+        </linearGradient>
+      </defs>
+      <path
+        d={PRO_PATH}
+        transform={`translate(${PRO.x} ${PRO.y}) scale(${PRO.scale})`}
+        fill="url(#pro-gold)"
+        style={{ filter: "drop-shadow(0 2px 8px rgba(0,0,0,0.5))" }}
+      />
 
     </svg>
   );
