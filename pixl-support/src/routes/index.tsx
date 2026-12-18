@@ -138,16 +138,17 @@ function ShutterLens() {
           with a small gap. Static, and inside the circle the spinning opening
           always covers, so the blades never cross it. Each letter fades with
           PIXL's exact gold, from its own top to the baseline, as each PIXL
-          letter does. */}
+          letter does. The path's transform also applies to
+          userSpaceOnUse gradients, so these are in glyph units. */}
       <defs>
         {PRO_GLYPHS.map((g, i) => (
           <linearGradient
             key={i}
             id={`pro-gold-${i}`}
             x1="0"
-            y1={PRO.y + g.top * PRO.scale}
+            y1={g.top}
             x2="0"
-            y2={PRO.y + PRO_BASELINE * PRO.scale}
+            y2={PRO_BASELINE}
             gradientUnits="userSpaceOnUse"
           >
             <stop offset="0" stopColor="#FBDB93" />

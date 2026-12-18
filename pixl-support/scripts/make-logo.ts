@@ -35,7 +35,7 @@ function logoSvg(rounded: boolean) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x0} ${x0} ${side} ${side}" width="512" height="512">
 <defs>
 <radialGradient id="glass" cx="0.42" cy="0.38" r="0.7"><stop offset="0" stop-color="#24456B"/><stop offset="0.6" stop-color="#14243D"/><stop offset="1" stop-color="#0B1424"/></radialGradient>
-${PRO_GLYPHS.map((g, i) => `<linearGradient id="pro-gold-${i}" x1="0" y1="${pro.y + g.top * pro.scale}" x2="0" y2="${pro.y + PRO_BASELINE * pro.scale}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FBDB93"/><stop offset="0.55" stop-color="#EAAC3F"/><stop offset="1" stop-color="#C38525"/></linearGradient>`).join("\n")}
+${PRO_GLYPHS.map((g, i) => `<linearGradient id="pro-gold-${i}" x1="0" y1="${g.top}" x2="0" y2="${PRO_BASELINE}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FBDB93"/><stop offset="0.55" stop-color="#EAAC3F"/><stop offset="1" stop-color="#C38525"/></linearGradient>`).join("\n")}
 <linearGradient id="gold" x1="0" y1="${wy}" x2="0" y2="${wy + wh}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FBDB93"/><stop offset="0.55" stop-color="#EAAC3F"/><stop offset="1" stop-color="#C38525"/></linearGradient>
 ${clip}
 </defs>
